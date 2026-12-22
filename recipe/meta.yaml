@@ -1,18 +1,18 @@
 {% set name = "GeographicLib" %}
 # follow python version rules, see https://peps.python.org/pep-0440/
-{% set version = "2.7" %}
-{% set fullversion = "2.7" %}
+{% set version = "2.8" %}
+{% set fullversion = "2.8" %}
 
 package:
   name: {{ name|lower }}-cpp
-  version: {{ version }}
+  version: "{{ version }}"
 
 source:
   url: https://downloads.sourceforge.net/project/geographiclib/distrib-C++/GeographicLib-{{ fullversion }}.tar.gz
-  sha256: f35158cfb8bbc18ddc4930ee4db754b0a50d8d8d8b6700a5cad0dc987546764d
+  sha256: 5120e2f8cd6fbdafdec19f55fa88b7ddad05ced90e9b9cdc95d16d8fa6e66c8d
 
 build:
-  number: 0
+  number: 1
   run_exports:
     - {{ pin_subpackage('geographiclib-cpp', max_pin='x.x') }}
 
